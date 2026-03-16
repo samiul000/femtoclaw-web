@@ -42,6 +42,11 @@ const TERMINAL_LINES = [
     text: "[femtoclaw] I can answer questions via Telegram & Discord, remember context across reboots.",
     type: "agent",
   },
+  { text: "femtoclaw> chat Turn on led", type: "prompt" },
+  {
+    text: "[femtoclaw] Done! The led is on.",
+    type: "agent",
+  },
 ];
 
 const LINE_COLORS = {
@@ -126,10 +131,16 @@ const FEATURES = [
     desc: "GUI-managed Telegram & Discord bot tokens, allow-lists, channel IDs. One-click push all channel configs. Shell equivalent hints shown inline.",
     tags: ["Telegram", "Discord", "Allow-lists"],
   },
+   {
+    icon: "🔌",
+    title: "Control",
+    desc: "Configure board hardware using Markdown file. One-click push board configs. Shell equivalent hints shown inline.",
+    tags: ["Hardware", "Board Config", "Control board"],
+  },
 ];
 
 const STATS = [
-  { value: "~64KB", label: "RAM footprint" },
+  { value: "~46KB", label: "RAM footprint (NEW)" },
   { value: "~1MB", label: "Flash size" },
   { value: "<2s", label: "Boot time" },
   { value: "7", label: "LLM providers" },
@@ -820,9 +831,9 @@ export default function FemtoClawLanding() {
       >
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <SectionLabel>GUI Overview</SectionLabel>
-          <h2 style={sectionHeading}>5 Tabs. Everything you need.</h2>
+          <h2 style={sectionHeading}>6 Tabs. Everything you need.</h2>
           <p style={sectionSubtitle}>
-            From flashing firmware to chatting with your MCU — all inside one
+            From flashing firmware to chatting & controlling with your MCU — all inside one
             PyQt6 window.
           </p>
           <div
@@ -1110,7 +1121,7 @@ femtoclaw> chat Hello!`}
               </thead>
               <tbody>
                 {[
-                  ["Memory", "10–20 MB (Go runtime)", "~64 KB RAM (static)"],
+                  ["Memory", "10–20 MB (Go runtime)", "~46 KB RAM (static)"],
                   ["Binary size", "~8 MB", "~1 MB flash"],
                   ["JSON parsing", "encoding/json", "Zero-alloc hand-rolled"],
                   ["Discord", "WebSocket gateway", "REST polling"],
@@ -1198,7 +1209,7 @@ femtoclaw> chat Hello!`}
               lineHeight: 1.8,
             }}
           >
-            Flash it in minutes. Chat from Telegram & Discord.
+            Flash it in minutes. Chat & Control from Telegram & Discord.
           </p>
           <a
             href={BRAND.githubUrl}
